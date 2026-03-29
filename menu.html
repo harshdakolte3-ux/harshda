@@ -1,0 +1,33 @@
+
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+<div class="navbar">
+    <h2>FoodApp</h2>
+    <div>
+        <a href="/menu">Menu</a>
+        <a href="/cart">Cart</a>
+        <a href="/history">Orders</a>
+        <a href="/admin">Admin</a>
+    </div>
+</div>
+
+<div class="container">
+
+<form method="POST">
+    <input name="search" placeholder="Search">
+    <button class="btn">Search</button>
+</form>
+
+{% for item in menu %}
+<div class="card">
+    <img src="{{ item.img }}">
+    <h3>{{ item.name }}</h3>
+    <p>₹{{ item.price }}</p>
+
+    <a href="/add/{{ item.name }}/{{ item.price }}">
+        <button class="btn">Add</button>
+    </a>
+</div>
+{% endfor %}
+
+</div>

@@ -1,0 +1,9 @@
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+<h2>Order History</h2>
+
+{% for o in orders %}
+<div class="card">
+    <p>{{ o[2] }} ₹{{ o[3] }} x {{ o[4] }}</p>
+</div>
+{% endfor %}
